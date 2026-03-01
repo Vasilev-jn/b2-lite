@@ -8,7 +8,7 @@ from sqlalchemy import JSON, String, DateTime, func
 class Event(Base):
     __tablename__ = "events"
 
-    id: Mapped[int] = mapped_column(primary_key=True, nullable=False, index=True)
+    id: Mapped[int] = mapped_column(primary_key=True, nullable=False, index=False)
     event_id: Mapped[str] = mapped_column(String(128), nullable=False, unique=True, index=True)
     type: Mapped[str] = mapped_column(String(64), nullable=False)
     payload: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
